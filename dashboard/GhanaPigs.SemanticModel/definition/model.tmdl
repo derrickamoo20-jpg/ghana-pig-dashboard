@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Ghana Annual","Production","Trade Africa","Food Supply Africa","Prices Africa","Ghana Official","Swine Fever Events","Country","Item","Source","Year","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Ghana Annual'
+ref table Production
+ref table 'Trade Africa'
+ref table 'Food Supply Africa'
+ref table 'Prices Africa'
+ref table 'Ghana Official'
+ref table 'Swine Fever Events'
+ref table Country
+ref table Item
+ref table Source
+ref table Year
+ref table 'Herd Change'
+ref table 'Slaughter Share'
+ref table 'Meat per Pig kg'
+ref table 'Compare By'
+ref table 'Key Measures'
+

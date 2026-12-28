@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "notes",
+  "position": {
+    "x": 1044,
+    "y": 532,
+    "z": 15000,
+    "width": 396,
+    "height": 192,
+    "tabOrder": 15000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this page",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#33261F",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Dots mark years with an official figure. Years without a dot are estimates.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#33261F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The census left out 4,875 commercial and institutional holdings that kept pigs but gave no count.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#33261F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Pork output is mostly calculated from herd size, not measured.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#33261F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "The change on the year before is blank for 2006, when the method probably changed.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#33261F"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

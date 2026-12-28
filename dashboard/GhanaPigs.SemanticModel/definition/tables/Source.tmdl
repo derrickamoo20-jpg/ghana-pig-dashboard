@@ -1,0 +1,50 @@
+table Source
+	lineageTag: 573ffb0a-7e53-483b-8ec6-f2779b1b0e55
+
+	column source_id
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: afc6ab84-7ec6-4958-984f-3356a9d1ce34
+		summarizeBy: none
+		sourceColumn: source_id
+
+	column title
+		dataType: string
+		lineageTag: 070563ea-9aff-44a0-b1fc-b3f2ff65afdc
+		summarizeBy: none
+		sourceColumn: title
+
+	column publisher
+		dataType: string
+		lineageTag: 05a0affe-7c61-405d-8e5a-08ab6943a3c5
+		summarizeBy: none
+		sourceColumn: publisher
+
+	column url
+		dataType: string
+		lineageTag: bd57dcb6-4a57-4343-b9ec-410802b8beff
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: url
+
+	column accessed
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d24fade1-6893-4e23-84f6-862d5a358c4b
+		summarizeBy: none
+		sourceColumn: accessed
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Source = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\dim_source.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"source_id", type text}, {"title", type text}, {"publisher", type text}, {"url", type text}, {"accessed", type date}}, "en-US")
+				in
+				    Typed
+

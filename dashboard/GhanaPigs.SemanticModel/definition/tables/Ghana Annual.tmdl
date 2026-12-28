@@ -1,0 +1,111 @@
+table 'Ghana Annual'
+	lineageTag: 1c25468f-813b-4247-b680-de6eec1704fb
+
+	column year
+		dataType: int64
+		isHidden
+		lineageTag: 3aa45d7f-6331-436e-bff1-cdf9ecf74eba
+		summarizeBy: none
+		sourceColumn: year
+
+	column pig_herd_head
+		dataType: double
+		lineageTag: b8495ede-c27f-4b13-af69-0d3ba71ac748
+		summarizeBy: none
+		sourceColumn: pig_herd_head
+
+	column herd_flag
+		dataType: string
+		lineageTag: 876cff8c-7c9a-4447-91ec-08039c9e2d90
+		summarizeBy: none
+		sourceColumn: herd_flag
+
+	column herd_growth_pct
+		dataType: double
+		lineageTag: 3370dacd-9af7-4b6b-aef4-d67bb743ef4a
+		summarizeBy: none
+		sourceColumn: herd_growth_pct
+
+	column ministry_herd_head
+		dataType: int64
+		lineageTag: bddb9f2a-aeea-4aa0-bc7e-657caefbd912
+		summarizeBy: none
+		sourceColumn: ministry_herd_head
+
+	column pigs_slaughtered_head
+		dataType: double
+		lineageTag: 5354ca48-33a0-40c4-8556-bfb07b9dc73f
+		summarizeBy: none
+		sourceColumn: pigs_slaughtered_head
+
+	column slaughtered_flag
+		dataType: string
+		lineageTag: f275e68f-0bb5-4563-a3f3-8417348b8fea
+		summarizeBy: none
+		sourceColumn: slaughtered_flag
+
+	column pork_production_t
+		dataType: double
+		lineageTag: 28a386de-f27a-4adc-a378-59a31dea63e2
+		summarizeBy: none
+		sourceColumn: pork_production_t
+
+	column pork_flag
+		dataType: string
+		lineageTag: bc2d0728-3f67-4ea6-97ec-ebca8e1c9b4f
+		summarizeBy: none
+		sourceColumn: pork_flag
+
+	column carcass_kg_per_animal
+		dataType: double
+		lineageTag: 48926a6c-2568-4c7c-8c4c-a6b0b1a2fa66
+		summarizeBy: none
+		sourceColumn: carcass_kg_per_animal
+
+	column pork_imports_t_meat_equiv
+		dataType: double
+		lineageTag: 48052692-a7e3-490f-9d40-08b986bce6fe
+		summarizeBy: none
+		sourceColumn: pork_imports_t_meat_equiv
+
+	column imports_flag
+		dataType: string
+		lineageTag: 18df14ed-86fb-43c5-ab75-83c4fa84d333
+		summarizeBy: none
+		sourceColumn: imports_flag
+
+	column pork_imports_thousand_usd
+		dataType: double
+		lineageTag: 09326756-07ea-4d22-b184-0a8f0b668182
+		summarizeBy: none
+		sourceColumn: pork_imports_thousand_usd
+
+	column pork_exports_t_meat_equiv
+		dataType: double
+		lineageTag: a0fc0fb0-28fb-4009-a1d3-a500466a69a9
+		summarizeBy: none
+		sourceColumn: pork_exports_t_meat_equiv
+
+	column import_share_of_supply_pct
+		dataType: double
+		lineageTag: 85a85013-f926-44c7-9540-cf433fc553f6
+		summarizeBy: none
+		sourceColumn: import_share_of_supply_pct
+
+	column pork_supply_kg_per_person
+		dataType: double
+		lineageTag: 2b22f796-7675-42ec-a5e5-1639a3acb374
+		summarizeBy: none
+		sourceColumn: pork_supply_kg_per_person
+
+	partition 'Ghana Annual' = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\ghana_annual.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"pig_herd_head", type number}, {"herd_flag", type text}, {"herd_growth_pct", type number}, {"ministry_herd_head", Int64.Type}, {"pigs_slaughtered_head", type number}, {"slaughtered_flag", type text}, {"pork_production_t", type number}, {"pork_flag", type text}, {"carcass_kg_per_animal", type number}, {"pork_imports_t_meat_equiv", type number}, {"imports_flag", type text}, {"pork_imports_thousand_usd", type number}, {"pork_exports_t_meat_equiv", type number}, {"import_share_of_supply_pct", type number}, {"pork_supply_kg_per_person", type number}}, "en-US")
+				in
+				    Typed
+

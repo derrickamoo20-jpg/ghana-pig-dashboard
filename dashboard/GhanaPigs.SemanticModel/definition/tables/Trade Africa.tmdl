@@ -1,0 +1,79 @@
+table 'Trade Africa'
+	lineageTag: 4473c83b-92fc-444f-af37-50fca10a5f6d
+
+	column area_code
+		dataType: int64
+		isHidden
+		lineageTag: aaa4b45b-5d4a-4e72-b81d-6a9122266b63
+		summarizeBy: none
+		sourceColumn: area_code
+
+	column item_code
+		dataType: int64
+		isHidden
+		lineageTag: 7b6ce108-b931-4b76-bc28-488200bceb7c
+		summarizeBy: none
+		sourceColumn: item_code
+
+	column year
+		dataType: int64
+		isHidden
+		lineageTag: ad5dbfd0-dab1-47c7-9ca7-a9aac3f89793
+		summarizeBy: none
+		sourceColumn: year
+
+	column element_code
+		dataType: int64
+		isHidden
+		lineageTag: 0b25b110-4601-4519-bea9-4937913948c8
+		summarizeBy: none
+		sourceColumn: element_code
+
+	column measure
+		dataType: string
+		lineageTag: a6829e12-d848-4f23-8cff-da8287e3ea84
+		summarizeBy: none
+		sourceColumn: measure
+
+	column unit
+		dataType: string
+		lineageTag: bad32aed-d1dd-420d-930d-9753f889f5e1
+		summarizeBy: none
+		sourceColumn: unit
+
+	column value
+		dataType: double
+		lineageTag: f300b1db-7def-4c12-a5f5-8bcf4d1fd374
+		summarizeBy: none
+		sourceColumn: value
+
+	column flag
+		dataType: string
+		lineageTag: 15cbb6ae-5f2c-44ca-a7bc-7fdb1423c4ef
+		summarizeBy: none
+		sourceColumn: flag
+
+	column flag_meaning
+		dataType: string
+		lineageTag: bef72fbb-bd5a-469f-ab5f-6c5d146db5d2
+		summarizeBy: none
+		sourceColumn: flag_meaning
+
+	column source_id
+		dataType: string
+		isHidden
+		lineageTag: 8f3dfdcb-da58-44f8-94c8-b1ed4718dff9
+		summarizeBy: none
+		sourceColumn: source_id
+
+	partition 'Trade Africa' = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\fact_trade_africa.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"area_code", Int64.Type}, {"item_code", Int64.Type}, {"year", Int64.Type}, {"element_code", Int64.Type}, {"measure", type text}, {"unit", type text}, {"value", type number}, {"flag", type text}, {"flag_meaning", type text}, {"source_id", type text}}, "en-US")
+				in
+				    Typed
+

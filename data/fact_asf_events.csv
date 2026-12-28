@@ -1,0 +1,11 @@
+﻿event_id,year,period,region,place,record_type,pigs_dead,pigs_destroyed,pigs_eaten_by_owners,pigs_affected,value_qualifier,reported_by,source_id,notes
+A01,1999,By end of 1999,National total,Greater Accra and Volta,Cumulative total,,6451,,,exact,FAO bulletin,S08,"US$185,000 compensation paid. Includes A02; do not add."
+A02,1999,December 1999,Greater Accra,"Burma Camp, Accra",Event,2,84,,86,exact,FAO bulletin,S08,"Detected 14 December, destroyed 17 December."
+A03,2000,1999 to February 2000,National total,Greater Accra and Volta,Cumulative total,1000,6607,,,about (deaths),FAO bulletin,S09,Later total for the same epidemic as A01; do not add.
+A04,2002,September to December 2002,Northern,Zabzugu-Tatale and nearby,Event,7061,,1743,,estimated,FAO bulletin,S09,"About 6,000 more were expected to be destroyed; no final count found."
+A05,2016,2016,Ashanti,Not stated,Event,,,,6000,more than,Press,S10,"Article says pigs were ""killed""; disease or culling not separated."
+A06,2017,May to June 2017,Ashanti,"Bosomtwe, Atwima Nwabiagya, Ahafo Ano North",Event,,,,400,more than,"Veterinary Services, via press",S10,Disease or culling not separated. May overlap A07.
+A07,2017,July 2017,Ashanti and Upper East,Not stated,Event,,15000,,,more than,Press,S11,No named official for this total. May overlap A06; do not add.
+A08,2018,July 2018,Central,Cape Coast area,Event,,,,,not stated,"Regional veterinary director, via press",S11,Official could not confirm numbers.
+A09,2021,September 2021 (report date),Bono,"Jankufa, Jaman North",Event,200,,,,about,"Regional veterinary director, via press",S12,Seven farms affected.
+A10,2024,July 2024,Not stated,Not stated,Event,,,,120,exact,FAO presentation,S13,"Source says ""affecting 120 pigs""."

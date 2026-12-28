@@ -1,0 +1,363 @@
+table 'Key Measures'
+	lineageTag: 987bede5-eb60-4d5c-a8e7-e4ade50f62d1
+
+	/// Latest selected year; 2023 when no year is selected.
+	measure 'Report Year' = IF(ISFILTERED('Year'[Year]), IF(HASONEVALUE('Year'[Year]), MAX('Year'[Year]), MIN(MAX('Year'[Year]), 2024)), 2023)
+		formatString: 0
+		displayFolder: Settings
+		lineageTag: 6ecf1788-d86b-4742-ade9-cb243c0e8bab
+
+	/// Pigs in Ghana (FAOSTAT).
+	measure Herd =
+			VAR y = [Report Year]
+			RETURN CALCULATE(SUM('Ghana Annual'[pig_herd_head]), 'Year'[Year] = y)
+		formatString: #,0
+		displayFolder: Ghana
+		lineageTag: 74db422b-0ffd-43d0-b066-deff888a70b5
+
+	/// Blank for 2006, when the method probably changed.
+	measure 'Herd Change on Year' =
+			VAR y = [Report Year]
+			VAR prev = CALCULATE([Herd], 'Year'[Year] = y - 1)
+			RETURN IF(y <> 2006, DIVIDE([Herd] - prev, prev))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Ghana
+		lineageTag: 5de42428-2f4d-4b07-8eb4-dc2e9229f651
+
+	/// Herd in years with an official figure.
+	measure 'Herd Official' =
+			VAR y = [Report Year]
+			RETURN IF(CALCULATE(MAX('Ghana Annual'[herd_flag]), 'Year'[Year] = y) = "A", [Herd])
+		formatString: #,0
+		displayFolder: Ghana
+		lineageTag: 2b804fad-ef12-4b06-a1d0-7268bffdf062
+
+	/// Herd in years that are estimated or imputed.
+	measure 'Herd Estimated' = IF(ISBLANK([Herd Official]), [Herd])
+		formatString: #,0
+		displayFolder: Ghana
+		lineageTag: 8682a0d1-faf4-4c16-9000-2a5557c09056
+
+	/// Estimated pigs slaughtered.
+	measure 'Pigs Slaughtered' =
+			VAR y = [Report Year]
+			RETURN CALCULATE(SUM('Ghana Annual'[pigs_slaughtered_head]), 'Year'[Year] = y)
+		formatString: #,0
+		displayFolder: Ghana
+		lineageTag: e14b96e9-8fa2-4783-b0f4-852f909efc4c
+
+	measure 'Pigs Slaughtered Change on Year' =
+			VAR y = [Report Year]
+			VAR prev = CALCULATE([Pigs Slaughtered], 'Year'[Year] = y - 1)
+			RETURN DIVIDE([Pigs Slaughtered] - prev, prev)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Ghana
+		lineageTag: 80fbb5cd-2bb2-4987-bc6b-f4deac4032ef
+
+	/// Pork produced in Ghana, tonnes.
+	measure 'Pork Output t' =
+			VAR y = [Report Year]
+			RETURN CALCULATE(SUM('Ghana Annual'[pork_production_t]), 'Year'[Year] = y)
+		formatString: #,0
+		displayFolder: Ghana
+		lineageTag: a2dc3c49-8c7e-4889-9754-a1660f8ddb20
+
+	measure 'Pork Output Change on Year' =
+			VAR y = [Report Year]
+			VAR prev = CALCULATE([Pork Output t], 'Year'[Year] = y - 1)
+			RETURN DIVIDE([Pork Output t] - prev, prev)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Ghana
+		lineageTag: 3a13ea94-5b88-4a95-bd68-3e9e62016f24
+
+	/// Carcass weight, kg per pig (estimate).
+	measure 'Meat per Pig' =
+			VAR y = [Report Year]
+			RETURN CALCULATE(SUM('Ghana Annual'[carcass_kg_per_animal]), 'Year'[Year] = y)
+		formatString: 0
+		displayFolder: Ghana
+		lineageTag: 9026236a-a7da-4346-90cc-8fa86474a996
+
+	measure 'Meat per Pig Change on Year' =
+			VAR y = [Report Year]
+			VAR prev = CALCULATE([Meat per Pig], 'Year'[Year] = y - 1)
+			RETURN DIVIDE([Meat per Pig] - prev, prev)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Ghana
+		lineageTag: fb91fb68-ed47-4836-8710-8788b78159c2
+
+	measure 'Herd 2018 FAOSTAT' = CALCULATE([Herd], 'Year'[Year] = 2018)
+		formatString: #,0
+		displayFolder: Which number is right
+		lineageTag: 96f0cb59-ac48-4336-a788-c0f385dfebf6
+
+	/// Ministry projection.
+	measure 'Herd 2018 Ministry' = CALCULATE(SUM('Ghana Official'[value]), 'Ghana Official'[measure] = "Pig population", 'Ghana Official'[source_id] = "S05", 'Year'[Year] = 2018)
+		formatString: #,0
+		displayFolder: Which number is right
+		lineageTag: 6f3c8043-c748-4417-9864-4fea64a9646a
+
+	/// Excludes 4,875 juridical holdings that gave no count.
+	measure 'Herd 2018 Census' = CALCULATE(SUM('Ghana Official'[value]), 'Ghana Official'[measure] = "Pig population", 'Ghana Official'[source_id] = "S07", 'Year'[Year] = 2018)
+		formatString: #,0
+		displayFolder: Which number is right
+		lineageTag: 80b9a280-0162-4733-a0f5-c861eb122e0c
+
+	/// Pigmeat imports, tonnes of meat equivalent.
+	measure 'Pork Imports t' =
+			VAR y = [Report Year]
+			RETURN CALCULATE(SUM('Ghana Annual'[pork_imports_t_meat_equiv]), 'Year'[Year] = y)
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: e4362447-b27a-478e-87d9-d2167ee93ac6
+
+	/// Imports without the doubtful 2024 value.
+	measure 'Pork Imports Reliable t' = IF([Report Year] <> 2024, [Pork Imports t])
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: 0404375a-a9e7-4680-a015-964f01e08e15
+
+	/// The 2024 value only; show faded.
+	measure 'Pork Imports Doubtful t' = IF([Report Year] = 2024, [Pork Imports t])
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: 0827c63e-ee47-4250-9873-dfc1399ea669
+
+	measure 'Pork Exports t' =
+			VAR y = [Report Year]
+			RETURN CALCULATE(SUM('Ghana Annual'[pork_exports_t_meat_equiv]), 'Year'[Year] = y)
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: 8f5e23ac-7827-44bf-aabe-b02aa542fe6d
+
+	/// Imports / (production + imports - exports).
+	measure 'Import Share' = DIVIDE([Pork Imports t], [Pork Output t] + [Pork Imports t] - [Pork Exports t])
+		formatString: 0.0%
+		displayFolder: Trade
+		lineageTag: a04e70a4-cbb7-46a1-b234-b8a877ea3371
+
+	measure 'Pork Supply per Person kg' =
+			VAR y = [Report Year]
+			RETURN CALCULATE(SUM('Ghana Annual'[pork_supply_kg_per_person]), 'Year'[Year] = y)
+		formatString: 0.00
+		displayFolder: Trade
+		lineageTag: ad5aedc9-36f9-4fe4-a28f-0722677e764c
+
+	/// Ghana imports in product weight; use with Item[item].
+	measure 'Imports by Product t' =
+			VAR y = [Report Year]
+			RETURN CALCULATE(SUM('Trade Africa'[value]), KEEPFILTERS('Country'[area_code] = 81), 'Trade Africa'[element_code] = 5610, KEEPFILTERS('Item'[item_code] IN {1035, 1036, 1037, 1038, 1039, 1041, 1042}), 'Year'[Year] = y)
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: ff98a8ea-8a19-4ff6-855c-cd9028cd5d7b
+
+	/// Text for a tooltip or note.
+	measure 'Import Warning' = IF([Report Year] = 2024, "2024 imports are doubtful: the jump comes from a sausage category that may include other meats.")
+		displayFolder: Trade
+		lineageTag: b4fc52ff-3346-4e7d-89bd-0b883bf918c0
+
+	/// Value for one country, chosen with Compare By.
+	measure 'Country Value' =
+			VAR y = [Report Year]
+			VAR k = SELECTEDVALUE('Compare By'[Order], 1)
+			RETURN
+			IF(
+			    HASONEVALUE('Country'[country]),
+			    SWITCH(
+			        k,
+			        1, CALCULATE(SUM('Production'[value]), 'Year'[Year] = y, 'Item'[item_code] = 1034, 'Production'[element_code] = 5111),
+			        2, CALCULATE(SUM('Production'[value]), 'Year'[Year] = y, 'Item'[item_code] = 1035, 'Production'[element_code] = 5510),
+			        3, CALCULATE(SUM('Production'[value]), 'Year'[Year] = y, 'Item'[item_code] = 1035, 'Production'[element_code] = 5417),
+			        4, CALCULATE(SUM('Food Supply Africa'[value]), 'Year'[Year] = y, 'Food Supply Africa'[element_code] = 645)
+			    )
+			)
+		displayFolder: Neighbours
+		lineageTag: 0038c6d1-c646-41ea-ab5f-c2bb28fa2dc4
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE('Compare By'[Order], 1), 4, "0.00", "#,0")
+
+	/// Rank among African countries.
+	measure 'Africa Rank' =
+			VAR v = [Country Value]
+			RETURN
+			IF(
+			    NOT ISBLANK(v) && SELECTEDVALUE('Country'[is_africa]) = "Yes",
+			    COUNTROWS(FILTER(CALCULATETABLE(ADDCOLUMNS(VALUES('Country'[country]), "@v", [Country Value]), REMOVEFILTERS('Country'), 'Country'[is_africa] = "Yes"), [@v] > v)) + 1
+			)
+		formatString: 0
+		displayFolder: Neighbours
+		lineageTag: 2ba01a21-f321-465a-b752-b15d887f553d
+
+	measure 'Ghana Africa Rank' = CALCULATE([Africa Rank], REMOVEFILTERS('Country'), 'Country'[area_code] = 81)
+		formatString: 0
+		displayFolder: Neighbours
+		lineageTag: b172708a-1f1b-45b6-9a2c-93441ffae87e
+
+	/// Selected year divided by 2010.
+	measure 'Country Growth since 2010' = DIVIDE([Country Value], CALCULATE([Country Value], 'Year'[Year] = 2010))
+		formatString: 0.0x
+		displayFolder: Neighbours
+		lineageTag: 04b5816a-b013-43c2-879f-692265430e44
+
+	/// Use for conditional formatting.
+	measure 'Country Colour' = IF(SELECTEDVALUE('Country'[area_code]) = 81, "#B84A32", "#988D82")
+		displayFolder: Neighbours
+		lineageTag: a1bc728f-018c-405b-9ee2-21769c04a330
+
+	/// 2023 herd changed by the slider.
+	measure 'Scenario Herd' = CALCULATE([Herd], 'Year'[Year] = 2023) * (1 + SELECTEDVALUE('Herd Change'[Herd Change], 0))
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: 3ea3fe45-799b-4303-9988-8f4f92f52a6e
+
+	/// 79% on the slider means the exact 2023 share.
+	measure 'Scenario Slaughter Share' =
+			VAR s = SELECTEDVALUE('Slaughter Share'[Slaughter Share], 0.79)
+			RETURN IF(ROUND(s, 2) = 0.79, CALCULATE(DIVIDE([Pigs Slaughtered], [Herd]), 'Year'[Year] = 2023), s)
+		formatString: 0.0%
+		displayFolder: Scenario
+		lineageTag: 3ee18644-4c45-4474-ad26-e1d6bd845771
+
+	/// 44 on the slider means the exact 2023 average (43.7), so the starting point equals 2023 output.
+	measure 'Scenario Meat per Pig' =
+			VAR m = SELECTEDVALUE('Meat per Pig kg'[Meat per Pig kg], 44)
+			RETURN IF(ROUND(m, 1) = 44, CALCULATE(DIVIDE([Pork Output t] * 1000, [Pigs Slaughtered]), 'Year'[Year] = 2023), m)
+		formatString: 0.0
+		displayFolder: Scenario
+		lineageTag: c28b676b-b660-4af2-a031-789b55e02472
+
+	/// Herd x share slaughtered x meat per pig.
+	measure 'Scenario Pork Output t' = [Scenario Herd] * [Scenario Slaughter Share] * [Scenario Meat per Pig] / 1000
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: 2ba49ef8-4de3-4145-a984-f4aeb9c21587
+
+	/// Compared with 2023.
+	measure 'Scenario Extra Pork t' = [Scenario Pork Output t] - CALCULATE([Pork Output t], 'Year'[Year] = 2023)
+		formatString: +#,0;-#,0;0
+		displayFolder: Scenario
+		lineageTag: a871a550-9c03-40f6-9469-081ab7877803
+
+	/// Extra pork as a share of 2023 imports.
+	measure 'Scenario Imports Replaced' = DIVIDE([Scenario Extra Pork t], CALCULATE([Pork Imports t], 'Year'[Year] = 2023))
+		formatString: 0%
+		displayFolder: Scenario
+		lineageTag: a76c0977-923b-4092-8097-9905e7753bc7
+
+	measure 'Pork Output 2023 t' = CALCULATE([Pork Output t], 'Year'[Year] = 2023)
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: 5b1c2c6b-0618-4931-89db-e1c6ef21cb26
+
+	measure 'Pork Imports 2023 t' = CALCULATE([Pork Imports t], 'Year'[Year] = 2023)
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: 9eba9c7f-807b-46b3-8b8c-b842918648d7
+
+	measure 'Output Needed to Replace Imports t' = [Pork Output 2023 t] + [Pork Imports 2023 t]
+		formatString: #,0
+		displayFolder: Scenario
+		lineageTag: 0b9110e8-f26f-41a0-b0c1-032c3bfaa02d
+
+	measure 'Swine Fever Reports' = IF(MAX('Year'[Year]) <= 2024, CALCULATE(COUNTROWS('Swine Fever Events'), 'Swine Fever Events'[record_type] = "Event") + 0)
+		formatString: 0
+		displayFolder: Ghana
+		lineageTag: 4bd6a78b-c389-402e-bff0-05db5bef88db
+
+	measure 'Swine Fever Places' = CONCATENATEX(FILTER('Swine Fever Events', 'Swine Fever Events'[record_type] = "Event"), 'Swine Fever Events'[region] & " (" & 'Swine Fever Events'[place] & ")", "; ")
+		displayFolder: Ghana
+		lineageTag: 096b534b-0cdb-4c30-af03-bc98c875c29b
+
+	measure 'Import Share Reliable' = IF([Report Year] <> 2024, [Import Share])
+		formatString: 0.0%
+		displayFolder: Trade
+		lineageTag: d0124080-868a-48f2-b7b8-04059348b3f9
+
+	measure 'Import Share Doubtful' = IF([Report Year] = 2024, [Import Share])
+		formatString: 0.0%
+		displayFolder: Trade
+		lineageTag: aea29b43-d168-4a50-a86b-f92b2ef06ca6
+
+	measure 'Imported Sausages t' = VAR y = [Report Year] RETURN CALCULATE(SUM('Trade Africa'[value]), 'Year'[Year] = y, 'Country'[area_code] = 81, 'Trade Africa'[element_code] = 5610, 'Item'[item_code] IN {1041})
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: fc82b71e-0352-4352-a1b5-6b6445c350d3
+
+	measure 'Imported Offal t' = VAR y = [Report Year] RETURN CALCULATE(SUM('Trade Africa'[value]), 'Year'[Year] = y, 'Country'[area_code] = 81, 'Trade Africa'[element_code] = 5610, 'Item'[item_code] IN {1036})
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: 0f96c1bf-0241-426b-9ad6-1d62af9f37ac
+
+	measure 'Imported Fresh Pork t' = VAR y = [Report Year] RETURN CALCULATE(SUM('Trade Africa'[value]), 'Year'[Year] = y, 'Country'[area_code] = 81, 'Trade Africa'[element_code] = 5610, 'Item'[item_code] IN {1035, 1038})
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: 2e65327c-fc2e-4e20-b176-3065a6eb55d1
+
+	measure 'Imported Bacon and Ham t' = VAR y = [Report Year] RETURN CALCULATE(SUM('Trade Africa'[value]), 'Year'[Year] = y, 'Country'[area_code] = 81, 'Trade Africa'[element_code] = 5610, 'Item'[item_code] IN {1039})
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: 69086e6a-f3af-410a-a0fe-824b8c02b3ae
+
+	measure 'Imported Other t' = VAR y = [Report Year] RETURN CALCULATE(SUM('Trade Africa'[value]), 'Year'[Year] = y, 'Country'[area_code] = 81, 'Trade Africa'[element_code] = 5610, 'Item'[item_code] IN {1037, 1042})
+		formatString: #,0
+		displayFolder: Trade
+		lineageTag: 0d1a0e40-7451-42d2-8e20-5d11c789c780
+
+	measure 'Country Value 2010' = CALCULATE([Country Value], 'Year'[Year] = 2010)
+		displayFolder: Neighbours
+		lineageTag: 19e2dd36-fe27-46f1-a87c-523639bcd9fb
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE('Compare By'[Order], 1), 4, "0.00", "#,0")
+
+	measure 'Leading Countries and Ghana' = IF([Africa Rank] <= 14 || SELECTEDVALUE('Country'[area_code]) = 81, [Country Value])
+		displayFolder: Neighbours
+		lineageTag: a76b51d8-4a81-4684-886d-44c8d1e39459
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE('Compare By'[Order], 1), 4, "0.00", "#,0")
+
+	measure 'Ghana Value' = CALCULATE([Country Value], REMOVEFILTERS('Country'), 'Country'[area_code] = 81)
+		displayFolder: Neighbours
+		lineageTag: fbf742af-3b7b-41a1-aa1f-4dd31fd9205a
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE('Compare By'[Order], 1), 4, "0.00", "#,0")
+
+	measure 'Countries Ranked' = COUNTROWS(FILTER(CALCULATETABLE(VALUES('Country'[country]), REMOVEFILTERS('Country'), 'Country'[is_africa] = "Yes"), NOT ISBLANK([Country Value])))
+		formatString: 0
+		displayFolder: Neighbours
+		lineageTag: 8dadc08a-276c-48c4-bbac-76f9fe731c42
+
+	measure 'Ghana Rank Text' = [Ghana Africa Rank] & " of " & [Countries Ranked]
+		displayFolder: Neighbours
+		lineageTag: 693cd795-0d29-46f2-8ec0-df6f45002e8e
+
+	measure 'Map Value' = SUMX(VALUES('Country'[country]), [Country Value])
+		displayFolder: Neighbours
+		lineageTag: ee9d3bc0-d6b8-493c-a441-4c648df72a7a
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE('Compare By'[Order], 1), 4, "0.00", "#,0")
+
+	measure 'Map Rank' = MINX(VALUES('Country'[country]), [Africa Rank])
+		formatString: 0
+		displayFolder: Neighbours
+		lineageTag: f542844a-6bba-4f5e-822a-cffc33e77024
+
+	measure 'Pig Gauge' = VAR r = MIN(1, MAX(0, [Scenario Imports Replaced])) VAR h = ROUND(211 * r, 0) RETURN "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 30 400 236'><defs><g id='g'><path d='M346 118q28-6 24-26t-20-8q-10 12 8 18t30-10' fill='none' stroke='%23BC614F' stroke-width='8' stroke-linecap='round'/><g fill='%23BC614F'><rect x='150' y='180' width='32' height='74' rx='11'/><rect x='288' y='180' width='32' height='74' rx='11'/></g><path d='M66 130C66 72 130 46 212 46C304 46 352 84 352 142C352 200 300 218 212 218C122 218 66 192 66 130Z' fill='%23E08E78'/><g fill='%23E08E78'><rect x='112' y='180' width='34' height='76' rx='11'/><rect x='250' y='180' width='34' height='76' rx='11'/></g><path d='M30 122C32 82 62 62 98 64C140 66 158 98 154 132C150 168 120 184 88 180C52 176 28 156 30 122Z' fill='%23E79C87'/><path d='M96 74C112 44 146 40 158 52C156 82 138 108 112 108C100 102 94 90 96 74Z' fill='%23BC614F'/><ellipse cx='38' cy='136' rx='21' ry='25' fill='%23F7C9B8'/></g><clipPath id='p'><rect width='400' y='" & (256 - h) & "' height='" & h & "'/></clipPath></defs><use href='%23g' opacity='.25'/><use href='%23g' clip-path='url(%23p)'/><g fill='%23271C18'><ellipse cx='32' cy='130' rx='4' ry='6'/><ellipse cx='44' cy='131' rx='4' ry='6'/><circle cx='78' cy='106' r='8'/></g><circle cx='75' cy='103' r='3' fill='%23fff'/></svg>"
+		displayFolder: Scenario
+		lineageTag: 8e8432d8-3b00-4cd4-a48d-4d56d05403a0
+		dataCategory: ImageUrl
+
+	measure 'Pig Gauge Description' = "Drawing of a pig filled to " & FORMAT(MIN(1, MAX(0, [Scenario Imports Replaced])), "0%") & ". A full pig means all 2023 pork imports are replaced."
+		displayFolder: Scenario
+		lineageTag: 047cbd4a-612d-4926-9161-c38c16d7ed76
+
+	column Blank
+		dataType: string
+		isHidden
+		lineageTag: 275e6b8e-c3e7-4bed-ab05-fd4340779818
+		summarizeBy: none
+		sourceColumn: [Blank]
+
+	partition 'Key Measures' = calculated
+		mode: import
+		source = ROW("Blank", "")
+

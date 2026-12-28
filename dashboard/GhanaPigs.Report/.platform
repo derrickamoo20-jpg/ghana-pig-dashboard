@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "GhanaPigs"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "375a5139-abe4-4c68-9483-5050618a59fa"
+  }
+}

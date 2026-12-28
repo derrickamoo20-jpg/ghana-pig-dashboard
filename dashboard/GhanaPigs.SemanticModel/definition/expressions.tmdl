@@ -1,0 +1,6 @@
+/// Folder holding the CSV files. Change this if the project moves.
+expression DataFolder = "C:\ghana-pig-dashboard\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 5da927c8-25f4-4969-b89c-9f03368396e9
+
+	annotation PBI_ResultType = Text
+

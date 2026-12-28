@@ -1,0 +1,21 @@
+table 'Compare By'
+	lineageTag: 4a6c1129-a48f-490d-9c6f-19d6c959f328
+
+	column 'Compare By'
+		dataType: string
+		lineageTag: 3c04cc6c-c7ce-4054-906d-b4eecdc11666
+		summarizeBy: none
+		sourceColumn: [Compare By]
+		sortByColumn: Order
+
+	column Order
+		dataType: int64
+		isHidden
+		lineageTag: 94cab766-44cf-4494-899c-51b04327d40e
+		summarizeBy: none
+		sourceColumn: [Order]
+
+	partition 'Compare By' = calculated
+		mode: import
+		source = DATATABLE("Compare By", STRING, "Order", INTEGER, {{"Herd size", 1}, {"Pork output (t)", 2}, {"Meat per pig (kg)", 3}, {"Pork supply per person (kg)", 4}})
+

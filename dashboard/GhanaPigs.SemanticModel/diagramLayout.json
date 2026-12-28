@@ -1,0 +1,214 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1582.9327463440759,
+            "y": 612.29491657268682
+          },
+          "nodeIndex": "Key Measures",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1866.9327463440759,
+            "y": 698.29491657268682
+          },
+          "nodeIndex": "Compare By",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 695.28941329307224
+          },
+          "nodeIndex": "Country",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 631.45789370439638,
+            "y": 241.27963940885513
+          },
+          "nodeIndex": "Food Supply Africa",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1348.9327463440761,
+            "y": 411.53072474223973
+          },
+          "nodeIndex": "Ghana Annual",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1276.7252349356809,
+            "y": 110.02468397591701
+          },
+          "nodeIndex": "Ghana Official",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2150.9327463440759,
+            "y": 662.29491657268682
+          },
+          "nodeIndex": "Herd Change",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 344.48664931340028,
+            "y": 106.48874091411767
+          },
+          "nodeIndex": "Item",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2434.9327463440759,
+            "y": 662.29491657268682
+          },
+          "nodeIndex": "Meat per Pig kg",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 918.36072606351854,
+            "y": -50
+          },
+          "nodeIndex": "Prices Africa",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 410.87175186637324,
+            "y": 594.87996857332155
+          },
+          "nodeIndex": "Production",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2718.9327463440759,
+            "y": 662.29491657268682
+          },
+          "nodeIndex": "Slaughter Share",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 892.868935419965,
+            "y": 594.40302033101716
+          },
+          "nodeIndex": "Source",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 505.73056411770352,
+            "y": 1174.5898331453736
+          },
+          "nodeIndex": "Swine Fever Events",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 218.63276662772523,
+            "y": 948.46088673823647
+          },
+          "nodeIndex": "Trade Africa",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 990.59760275829535,
+            "y": 343.89931539334452
+          },
+          "nodeIndex": "Year",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

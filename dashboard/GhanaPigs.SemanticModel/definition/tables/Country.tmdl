@@ -1,0 +1,54 @@
+table Country
+	lineageTag: 8b3f38d1-128f-41d2-9dcf-b0565ea28ffb
+
+	column area_code
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 54a39bcf-c162-4b56-9671-36ba1cc7ffbd
+		summarizeBy: none
+		sourceColumn: area_code
+
+	column m49_code
+		dataType: string
+		lineageTag: e124ec06-509a-452c-8c51-c6af88881586
+		summarizeBy: none
+		sourceColumn: m49_code
+
+	column country
+		dataType: string
+		lineageTag: bb5878ea-4b7d-4fc9-ae4e-77afdc025011
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: country
+
+	column is_aggregate
+		dataType: string
+		lineageTag: 0d5e6989-331c-4638-b66e-ee0741c6b473
+		summarizeBy: none
+		sourceColumn: is_aggregate
+
+	column is_africa
+		dataType: string
+		lineageTag: 3b93fff6-9206-4ce3-a16b-3be61e93be7a
+		summarizeBy: none
+		sourceColumn: is_africa
+
+	column 'Map Name' = SWITCH('Country'[area_code], 46, "Republic of the Congo", 206, "Sudan", 62, "Ethiopia", 'Country'[country])
+		dataType: string
+		isHidden
+		lineageTag: 7e87a174-6209-4148-8c52-081f9ae4a8d4
+		dataCategory: Country
+		summarizeBy: none
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\dim_country.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"area_code", Int64.Type}, {"m49_code", type text}, {"country", type text}, {"is_aggregate", type text}, {"is_africa", type text}}, "en-US")
+				in
+				    Typed
+

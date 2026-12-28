@@ -1,0 +1,19 @@
+table 'Herd Change'
+	lineageTag: 77c33e1b-560f-4682-8004-6ac2181e0a1d
+
+	column 'Herd Change'
+		dataType: double
+		formatString: 0%
+		lineageTag: 406aa1ab-3165-42b1-a0f1-cb2cf1534d76
+		summarizeBy: none
+		sourceColumn: [Herd Change]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Herd Change' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(-0.2, 1, 0.05), "Herd Change", ROUND([Value], 2))
+

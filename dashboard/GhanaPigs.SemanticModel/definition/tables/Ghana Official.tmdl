@@ -1,0 +1,58 @@
+table 'Ghana Official'
+	lineageTag: 0f7c4850-0886-41ab-94b0-32f04695a3df
+
+	column year
+		dataType: int64
+		isHidden
+		lineageTag: 69501af1-f373-4f3a-87d9-8637cfd734fa
+		summarizeBy: none
+		sourceColumn: year
+
+	column measure
+		dataType: string
+		lineageTag: 9e386e7c-76f5-4aab-9584-561df92651db
+		summarizeBy: none
+		sourceColumn: measure
+
+	column unit
+		dataType: string
+		lineageTag: 7ed676cf-5c29-4802-b985-88078960841e
+		summarizeBy: none
+		sourceColumn: unit
+
+	column value
+		dataType: double
+		lineageTag: 36163d4c-d3a1-4e33-bded-5f13c0b1e04f
+		summarizeBy: none
+		sourceColumn: value
+
+	column basis
+		dataType: string
+		lineageTag: 1276d4cc-f3ab-4400-97bf-175279d42362
+		summarizeBy: none
+		sourceColumn: basis
+
+	column source_id
+		dataType: string
+		isHidden
+		lineageTag: fc06f4ef-b9c2-444c-be8b-dc1069fe41d8
+		summarizeBy: none
+		sourceColumn: source_id
+
+	column source_table
+		dataType: string
+		lineageTag: 0622c7c2-5015-4788-8779-e4af200a96e5
+		summarizeBy: none
+		sourceColumn: source_table
+
+	partition 'Ghana Official' = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\fact_ghana_official.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"year", Int64.Type}, {"measure", type text}, {"unit", type text}, {"value", type number}, {"basis", type text}, {"source_id", type text}, {"source_table", type text}}, "en-US")
+				in
+				    Typed
+

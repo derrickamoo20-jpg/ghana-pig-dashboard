@@ -1,0 +1,19 @@
+table 'Meat per Pig kg'
+	lineageTag: 76baf3c5-c544-49e4-adff-becc3c3f4a01
+
+	column 'Meat per Pig kg'
+		dataType: double
+		formatString: 0.0
+		lineageTag: f2bf0456-278e-4a3a-b463-48c088cb9c5a
+		summarizeBy: none
+		sourceColumn: [Meat per Pig kg]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Meat per Pig kg' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(30, 90, 0.5), "Meat per Pig kg", ROUND([Value], 2))
+

@@ -1,0 +1,19 @@
+table 'Slaughter Share'
+	lineageTag: 989a926b-0fa5-4e07-8f64-ef2e1303c49a
+
+	column 'Slaughter Share'
+		dataType: double
+		formatString: 0%
+		lineageTag: c15747e6-db75-4286-b050-1855d3dd1a52
+		summarizeBy: none
+		sourceColumn: [Slaughter Share]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+	partition 'Slaughter Share' = calculated
+		mode: import
+		source = SELECTCOLUMNS(GENERATESERIES(0.6, 0.95, 0.01), "Slaughter Share", ROUND([Value], 2))
+

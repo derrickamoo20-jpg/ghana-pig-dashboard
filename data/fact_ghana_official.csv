@@ -1,0 +1,66 @@
+﻿year,measure,unit,value,basis,source_id,source_table
+1999,Pig population,head,332000,Ministry series,S06,4.2.1
+2000,Pig population,head,324000,Ministry series,S06,4.2.1
+2001,Pig population,head,312000,Ministry series,S06,4.2.1
+2002,Pig population,head,310000,Ministry series,S06,4.2.1
+2003,Pig population,head,303000,Ministry series,S06,4.2.1
+2004,Pig population,head,297000,Ministry series,S06,4.2.1
+2005,Pig population,head,290000,Ministry series,S06,4.2.1
+2006,Pig population,head,477000,Ministry series,S06,4.2.1
+2007,Pig population,head,491000,Ministry series,S06,4.2.1
+2008,Pig population,head,506000,Ministry series,S06,4.2.1
+2009,Pig population,head,521000,Ministry projection,S05,4.11
+2010,Pig population,head,536000,Ministry projection,S05,4.11
+2011,Pig population,head,568000,Ministry projection,S05,4.11
+2012,Pig population,head,602000,Ministry projection,S05,4.11
+2013,Pig population,head,638000,Ministry projection,S05,4.11
+2014,Pig population,head,682000,Ministry projection,S05,4.11
+2015,Pig population,head,730000,Ministry projection,S05,4.11
+2016,Pig population,head,777000,Ministry projection,S05,4.11
+2017,Pig population,head,816000,Ministry projection,S05,4.11
+2018,Pig population,head,845000,Ministry projection,S05,4.11
+1999,Pork production,t,11173,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2000,Pork production,t,10056,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2001,Pork production,t,9653,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2002,Pork production,t,10416,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2003,Pork production,t,10181,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2004,Pork production,t,9979,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2005,Pork production,t,9744,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2006,Pork production,t,16027,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2007,Pork production,t,16498,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2008,Pork production,t,17002,Calculated by ministry from herd size (80% slaughtered x 42 kg),S06,4.2.3
+2009,Pork production,t,17506,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2010,Pork production,t,18010,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2011,Pork production,t,19072,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2012,Pork production,t,20224,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2013,Pork production,t,21432,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2014,Pork production,t,22932,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2015,Pork production,t,24513,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2016,Pork production,t,26107,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2017,Pork production,t,27412,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2018,Pork production,t,28392,Calculated by ministry from herd size (80% slaughtered x 42 kg),S05,4.16
+2010,Recorded pig slaughter,head,18196,Veterinary Services count,S05,4.12
+2011,Recorded pig slaughter,head,20086,Veterinary Services count,S05,4.12
+2012,Recorded pig slaughter,head,23608,Veterinary Services count,S05,4.12
+2013,Recorded pig slaughter,head,24062,Veterinary Services count,S05,4.12
+2014,Recorded pig slaughter,head,21735,Veterinary Services count,S05,4.12
+2015,Recorded pig slaughter,head,13618,Veterinary Services count,S05,4.12
+2016,Recorded pig slaughter,head,11923,Veterinary Services count,S05,4.12
+2017,Recorded pig slaughter,head,13195,Veterinary Services count,S05,4.12
+2018,Recorded pig slaughter,head,15648,Veterinary Services count,S05,4.12
+2014,Pork imports,t,4689.24,Ghana Statistical Service trade data,S05,4.15.a
+2015,Pork imports,t,6972.42,Ghana Statistical Service trade data,S05,4.15.a
+2016,Pork imports,t,8271.47,Ghana Statistical Service trade data,S05,4.15.a
+2017,Pork imports,t,5722.35,Ghana Statistical Service trade data,S05,4.15.a
+2018,Pork imports,t,3082.25,Ghana Statistical Service trade data,S05,4.15.a
+2014,Pork import value,GHS,10055383.27,Ghana Statistical Service trade data,S05,4.15.b
+2015,Pork import value,GHS,18985366.92,Ghana Statistical Service trade data,S05,4.15.b
+2016,Pork import value,GHS,22062256.58,Ghana Statistical Service trade data,S05,4.15.b
+2017,Pork import value,GHS,20155125.25,Ghana Statistical Service trade data,S05,4.15.b
+2018,Pork import value,GHS,12966671.37,Ghana Statistical Service trade data,S05,4.15.b
+2014,Pork import value,USD,3425499.76,Ghana Statistical Service trade data,S05,4.15.c
+2015,Pork import value,USD,5027050.11,Ghana Statistical Service trade data,S05,4.15.c
+2016,Pork import value,USD,5627229.48,Ghana Statistical Service trade data,S05,4.15.c
+2017,Pork import value,USD,4626732.25,Ghana Statistical Service trade data,S05,4.15.c
+2018,Pork import value,USD,2827863.1,Ghana Statistical Service trade data,S05,4.15.c
+2018,Pig population,head,507259,"Census count; excludes 4,875 juridical holdings that reported pigs but no head count",S07,"Livestock, by type"

@@ -1,0 +1,28 @@
+table Item
+	lineageTag: df244020-1e71-46f0-bdb3-baaef6d0c1d8
+
+	column item_code
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 6376a36c-6b35-46a5-a34f-c511213efa10
+		summarizeBy: none
+		sourceColumn: item_code
+
+	column item
+		dataType: string
+		lineageTag: 940ac9e5-a92e-4883-a53f-08f3545559d1
+		summarizeBy: none
+		sourceColumn: item
+
+	partition Item = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\dim_item.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"item_code", Int64.Type}, {"item", type text}}, "en-US")
+				in
+				    Typed
+

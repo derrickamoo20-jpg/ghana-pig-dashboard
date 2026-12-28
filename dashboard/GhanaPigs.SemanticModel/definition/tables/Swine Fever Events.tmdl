@@ -1,0 +1,100 @@
+table 'Swine Fever Events'
+	lineageTag: 65cc8200-55a2-4a39-94ac-bd7dbd7a0836
+
+	column event_id
+		dataType: string
+		lineageTag: 80da47a0-1e98-46d9-8612-d49d28f2230c
+		summarizeBy: none
+		sourceColumn: event_id
+
+	column year
+		dataType: int64
+		isHidden
+		lineageTag: 23ffe324-439b-44ca-91dc-e31305963918
+		summarizeBy: none
+		sourceColumn: year
+
+	column period
+		dataType: string
+		lineageTag: 56092569-58d3-45ec-8ddd-95760931475f
+		summarizeBy: none
+		sourceColumn: period
+
+	column region
+		dataType: string
+		lineageTag: 1295d013-595d-4317-ada2-c112d4f40b78
+		summarizeBy: none
+		sourceColumn: region
+
+	column place
+		dataType: string
+		lineageTag: 59e9528e-12f8-4047-9c54-428e00ddbfca
+		summarizeBy: none
+		sourceColumn: place
+
+	column record_type
+		dataType: string
+		lineageTag: abe87a87-888a-4364-bfab-ec87b769b802
+		summarizeBy: none
+		sourceColumn: record_type
+
+	column pigs_dead
+		dataType: double
+		lineageTag: 761b6521-c6c6-4554-a362-937c059092d2
+		summarizeBy: none
+		sourceColumn: pigs_dead
+
+	column pigs_destroyed
+		dataType: double
+		lineageTag: 62118f59-204c-4144-a6c8-c7950fce24cd
+		summarizeBy: none
+		sourceColumn: pigs_destroyed
+
+	column pigs_eaten_by_owners
+		dataType: double
+		lineageTag: c148bc60-2fc1-43d3-8de3-4295148f5e4d
+		summarizeBy: none
+		sourceColumn: pigs_eaten_by_owners
+
+	column pigs_affected
+		dataType: double
+		lineageTag: ddde1cfe-8d51-4bd9-8342-2ef3c3b5568a
+		summarizeBy: none
+		sourceColumn: pigs_affected
+
+	column value_qualifier
+		dataType: string
+		lineageTag: 2b5213bb-45aa-4cc1-b76f-70814fc6dc87
+		summarizeBy: none
+		sourceColumn: value_qualifier
+
+	column reported_by
+		dataType: string
+		lineageTag: aa536093-0100-4794-9bca-1569c7fdc8b8
+		summarizeBy: none
+		sourceColumn: reported_by
+
+	column source_id
+		dataType: string
+		isHidden
+		lineageTag: 42af6ddb-0702-4029-89fb-6349444b2f46
+		summarizeBy: none
+		sourceColumn: source_id
+
+	column notes
+		dataType: string
+		lineageTag: 887aeb7d-244d-4c6e-a03d-846331887404
+		summarizeBy: none
+		sourceColumn: notes
+
+	partition 'Swine Fever Events' = m
+		mode: import
+		source =
+				let
+				    Raw = Csv.Document(File.Contents(DataFolder & "\fact_asf_events.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"event_id", type text}, {"year", Int64.Type}, {"period", type text}, {"region", type text}, {"place", type text}, {"record_type", type text}, {"pigs_dead", type number}, {"pigs_destroyed", type number}, {"pigs_eaten_by_owners", type number}, {"pigs_affected", type number}, {"value_qualifier", type text}, {"reported_by", type text}, {"source_id", type text}, {"notes", type text}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,229 @@
+﻿area_code,m49_code,country,is_aggregate,is_africa
+1,051,Armenia,No,No
+3,008,Albania,No,No
+4,012,Algeria,No,Yes
+7,024,Angola,No,Yes
+8,028,Antigua and Barbuda,No,No
+9,032,Argentina,No,No
+10,036,Australia,No,No
+11,040,Austria,No,No
+12,044,Bahamas,No,No
+14,052,Barbados,No,No
+15,058,Belgium-Luxembourg,No,No
+18,064,Bhutan,No,No
+19,068,Bolivia (Plurinational State of),No,No
+20,072,Botswana,No,Yes
+21,076,Brazil,No,No
+23,084,Belize,No,No
+25,090,Solomon Islands,No,No
+26,096,Brunei Darussalam,No,No
+27,100,Bulgaria,No,No
+28,104,Myanmar,No,No
+29,108,Burundi,No,Yes
+32,120,Cameroon,No,Yes
+33,124,Canada,No,No
+35,132,Cabo Verde,No,Yes
+37,140,Central African Republic,No,Yes
+38,144,Sri Lanka,No,No
+39,148,Chad,No,Yes
+40,152,Chile,No,No
+41,156,"China, mainland",No,No
+44,170,Colombia,No,No
+45,174,Comoros,No,Yes
+46,178,Congo,No,Yes
+47,184,Cook Islands,No,No
+48,188,Costa Rica,No,No
+49,192,Cuba,No,No
+50,196,Cyprus,No,No
+51,200,Czechoslovakia,No,No
+52,031,Azerbaijan,No,No
+53,204,Benin,No,Yes
+54,208,Denmark,No,No
+55,212,Dominica,No,No
+56,214,Dominican Republic,No,No
+57,112,Belarus,No,No
+58,218,Ecuador,No,No
+59,818,Egypt,No,Yes
+60,222,El Salvador,No,No
+61,226,Equatorial Guinea,No,Yes
+62,230,Ethiopia PDR,No,Yes
+63,233,Estonia,No,No
+66,242,Fiji,No,No
+67,246,Finland,No,No
+68,250,France,No,No
+69,254,French Guiana,No,No
+70,258,French Polynesia,No,No
+72,262,Djibouti,No,Yes
+73,268,Georgia,No,No
+74,266,Gabon,No,Yes
+75,270,Gambia,No,Yes
+79,276,Germany,No,No
+80,070,Bosnia and Herzegovina,No,No
+81,288,Ghana,No,Yes
+83,296,Kiribati,No,No
+84,300,Greece,No,No
+86,308,Grenada,No,No
+87,312,Guadeloupe,No,No
+89,320,Guatemala,No,No
+90,324,Guinea,No,Yes
+91,328,Guyana,No,No
+93,332,Haiti,No,No
+95,340,Honduras,No,No
+96,344,"China, Hong Kong SAR",No,No
+97,348,Hungary,No,No
+98,191,Croatia,No,No
+99,352,Iceland,No,No
+100,356,India,No,No
+101,360,Indonesia,No,No
+102,364,Iran (Islamic Republic of),No,No
+104,372,Ireland,No,No
+105,376,Israel,No,No
+106,380,Italy,No,No
+107,384,Côte d'Ivoire,No,Yes
+108,398,Kazakhstan,No,No
+109,388,Jamaica,No,No
+110,392,Japan,No,No
+113,417,Kyrgyzstan,No,No
+114,404,Kenya,No,Yes
+115,116,Cambodia,No,No
+116,408,Democratic People's Republic of Korea,No,No
+117,410,Republic of Korea,No,No
+119,428,Latvia,No,No
+120,418,Lao People's Democratic Republic,No,No
+121,422,Lebanon,No,No
+122,426,Lesotho,No,Yes
+123,430,Liberia,No,Yes
+124,434,Libya,No,Yes
+126,440,Lithuania,No,No
+128,446,"China, Macao SAR",No,No
+129,450,Madagascar,No,Yes
+130,454,Malawi,No,Yes
+131,458,Malaysia,No,No
+133,466,Mali,No,Yes
+134,470,Malta,No,No
+135,474,Martinique,No,No
+136,478,Mauritania,No,Yes
+137,480,Mauritius,No,Yes
+138,484,Mexico,No,No
+141,496,Mongolia,No,No
+143,504,Morocco,No,Yes
+144,508,Mozambique,No,Yes
+145,583,Micronesia (Federated States of),No,No
+146,498,Republic of Moldova,No,No
+147,516,Namibia,No,Yes
+148,520,Nauru,No,No
+149,524,Nepal,No,No
+150,528,Netherlands (Kingdom of the),No,No
+153,540,New Caledonia,No,No
+154,807,North Macedonia,No,No
+155,548,Vanuatu,No,No
+156,554,New Zealand,No,No
+157,558,Nicaragua,No,No
+158,562,Niger,No,Yes
+159,566,Nigeria,No,Yes
+160,570,Niue,No,No
+162,578,Norway,No,No
+166,591,Panama,No,No
+167,203,Czechia,No,No
+168,598,Papua New Guinea,No,No
+169,600,Paraguay,No,No
+170,604,Peru,No,No
+171,608,Philippines,No,No
+173,616,Poland,No,No
+174,620,Portugal,No,No
+175,624,Guinea-Bissau,No,Yes
+176,626,Timor-Leste,No,No
+177,630,Puerto Rico,No,No
+178,232,Eritrea,No,Yes
+181,716,Zimbabwe,No,Yes
+182,638,Réunion,No,Yes
+183,642,Romania,No,No
+184,646,Rwanda,No,Yes
+185,643,Russian Federation,No,No
+186,891,Serbia and Montenegro,No,No
+188,659,Saint Kitts and Nevis,No,No
+189,662,Saint Lucia,No,No
+191,670,Saint Vincent and the Grenadines,No,No
+193,678,Sao Tome and Principe,No,Yes
+195,686,Senegal,No,Yes
+196,690,Seychelles,No,Yes
+197,694,Sierra Leone,No,Yes
+198,705,Slovenia,No,No
+199,703,Slovakia,No,No
+200,702,Singapore,No,No
+201,706,Somalia,No,Yes
+202,710,South Africa,No,Yes
+203,724,Spain,No,No
+206,736,Sudan (former),No,Yes
+207,740,Suriname,No,No
+208,762,Tajikistan,No,No
+209,748,Eswatini,No,Yes
+210,752,Sweden,No,No
+211,756,Switzerland,No,No
+212,760,Syrian Arab Republic,No,No
+213,795,Turkmenistan,No,No
+214,158,"China, Taiwan Province of",No,No
+215,834,United Republic of Tanzania,No,Yes
+216,764,Thailand,No,No
+217,768,Togo,No,Yes
+219,776,Tonga,No,No
+220,780,Trinidad and Tobago,No,No
+222,788,Tunisia,No,Yes
+223,792,Türkiye,No,No
+226,800,Uganda,No,Yes
+227,798,Tuvalu,No,No
+228,810,USSR,No,No
+229,826,United Kingdom of Great Britain and Northern Ireland,No,No
+230,804,Ukraine,No,No
+231,840,United States of America,No,No
+233,854,Burkina Faso,No,Yes
+234,858,Uruguay,No,No
+235,860,Uzbekistan,No,No
+236,862,Venezuela (Bolivarian Republic of),No,No
+237,704,Viet Nam,No,No
+238,231,Ethiopia,No,Yes
+244,882,Samoa,No,No
+248,890,Yugoslav SFR,No,No
+250,180,Democratic Republic of the Congo,No,Yes
+251,894,Zambia,No,Yes
+255,056,Belgium,No,No
+256,442,Luxembourg,No,No
+272,688,Serbia,No,No
+273,499,Montenegro,No,No
+276,729,Sudan,No,Yes
+277,728,South Sudan,No,Yes
+351,159,China,Yes,No
+5000,001,World,Yes,No
+5100,002,Africa,Yes,No
+5101,014,Eastern Africa,Yes,No
+5102,017,Middle Africa,Yes,No
+5103,015,Northern Africa,Yes,No
+5104,018,Southern Africa,Yes,No
+5105,011,Western Africa,Yes,No
+5200,019,Americas,Yes,No
+5203,021,Northern America,Yes,No
+5204,013,Central America,Yes,No
+5206,029,Caribbean,Yes,No
+5207,005,South America,Yes,No
+5300,142,Asia,Yes,No
+5301,143,Central Asia,Yes,No
+5302,030,Eastern Asia,Yes,No
+5303,034,Southern Asia,Yes,No
+5304,035,South-eastern Asia,Yes,No
+5305,145,Western Asia,Yes,No
+5400,150,Europe,Yes,No
+5401,151,Eastern Europe,Yes,No
+5402,154,Northern Europe,Yes,No
+5403,039,Southern Europe,Yes,No
+5404,155,Western Europe,Yes,No
+5500,009,Oceania,Yes,No
+5501,053,Australia and New Zealand,Yes,No
+5502,054,Melanesia,Yes,No
+5503,057,Micronesia,Yes,No
+5504,061,Polynesia,Yes,No
+5707,097,European Union (27),Yes,No
+5801,199,Least Developed Countries (LDCs),Yes,No
+5802,432,Land Locked Developing Countries (LLDCs),Yes,No
+5803,722,Small Island Developing States (SIDS),Yes,No
+5815,901,Low Income Food Deficit Countries (LIFDCs),Yes,No
+5817,902,Net Food Importing Developing Countries (NFIDCs),Yes,No

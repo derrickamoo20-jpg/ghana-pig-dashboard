@@ -1,0 +1,84 @@
+relationship Production_Country
+	fromColumn: Production.area_code
+	toColumn: Country.area_code
+
+relationship Production_Item
+	fromColumn: Production.item_code
+	toColumn: Item.item_code
+
+relationship TradeAfrica_Country
+	fromColumn: 'Trade Africa'.area_code
+	toColumn: Country.area_code
+
+relationship TradeAfrica_Item
+	fromColumn: 'Trade Africa'.item_code
+	toColumn: Item.item_code
+
+relationship FoodSupplyAfrica_Country
+	fromColumn: 'Food Supply Africa'.area_code
+	toColumn: Country.area_code
+
+relationship FoodSupplyAfrica_Item
+	fromColumn: 'Food Supply Africa'.item_code
+	toColumn: Item.item_code
+
+relationship PricesAfrica_Country
+	fromColumn: 'Prices Africa'.area_code
+	toColumn: Country.area_code
+
+relationship PricesAfrica_Item
+	fromColumn: 'Prices Africa'.item_code
+	toColumn: Item.item_code
+
+relationship Production_Source
+	fromColumn: Production.source_id
+	toColumn: Source.source_id
+
+relationship TradeAfrica_Source
+	fromColumn: 'Trade Africa'.source_id
+	toColumn: Source.source_id
+
+relationship FoodSupplyAfrica_Source
+	fromColumn: 'Food Supply Africa'.source_id
+	toColumn: Source.source_id
+
+relationship PricesAfrica_Source
+	fromColumn: 'Prices Africa'.source_id
+	toColumn: Source.source_id
+
+relationship GhanaOfficial_Source
+	fromColumn: 'Ghana Official'.source_id
+	toColumn: Source.source_id
+
+relationship SwineFeverEvents_Source
+	fromColumn: 'Swine Fever Events'.source_id
+	toColumn: Source.source_id
+
+relationship Production_Year
+	fromColumn: Production.year
+	toColumn: Year.Year
+
+relationship TradeAfrica_Year
+	fromColumn: 'Trade Africa'.year
+	toColumn: Year.Year
+
+relationship FoodSupplyAfrica_Year
+	fromColumn: 'Food Supply Africa'.year
+	toColumn: Year.Year
+
+relationship PricesAfrica_Year
+	fromColumn: 'Prices Africa'.year
+	toColumn: Year.Year
+
+relationship GhanaOfficial_Year
+	fromColumn: 'Ghana Official'.year
+	toColumn: Year.Year
+
+relationship SwineFeverEvents_Year
+	fromColumn: 'Swine Fever Events'.year
+	toColumn: Year.Year
+
+relationship GhanaAnnual_Year
+	fromColumn: 'Ghana Annual'.year
+	toColumn: Year.Year
+

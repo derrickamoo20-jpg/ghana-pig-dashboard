@@ -1,0 +1,15 @@
+table Year
+	lineageTag: fddf837e-1027-46b0-bd36-7a4b0b3c4217
+
+	column Year
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 3901ad20-4882-473e-9358-98c2a2c5b59f
+		summarizeBy: none
+		sourceColumn: Year
+
+	partition Year = m
+		mode: import
+		source = Table.FromColumns({{1961..2025}}, type table [Year = Int64.Type])
+
